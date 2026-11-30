@@ -142,6 +142,21 @@ def load_checks(image_path: str) -> dict:
     return c if isinstance(c, dict) else {}
 
 
+MAX_PROJECT_DEPTH = 64  # a real project file nests 3 levels deep
+
+
+def _deeper_than(value, limit: int) -> bool:
+    """value nests lists and objects more than `limit` levels deep. Walked without recursion, stopping at the limit."""
+    stack = [(value, 1)]
+    while stack:
+        v, depth = stack.pop()
+        if isinstance(v, (list, dict)):
+            if depth > limit:
+                return True
+            stack.extend((c, depth + 1) for c in (v.values() if isinstance(v, dict) else v))
+    return False
+
+
 def save_pinned(image_path: str, pinned: list[str]) -> str:
     p = project_file(image_path)
     data = {}
@@ -154,6 +169,8 @@ def save_pinned(image_path: str, pinned: list[str]) -> str:
                              "were not saved") from exc
         if not isinstance(data, dict):
             raise ValueError(f"{p} does not hold a JSON object; pins were not saved")
+        if _deeper_than(data, MAX_PROJECT_DEPTH):  # checked before writing: indented, a deep file grows with the
+            raise ValueError(f"{p} is nested too deeply to write back; fix it by hand, pins were not saved")  # square
     data["pinned"] = pinned
     try:
         text = json.dumps(data, indent=1) + "\n"

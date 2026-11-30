@@ -187,6 +187,28 @@ class ProjectFile(unittest.TestCase):
                 self.assertEqual(fh.read(), '{"checks": []}')  # untouched
             self.assertEqual(os.listdir(d), [project.PROJECT_FILE])
 
+    def test_a_deep_file_is_refused_before_anything_is_written(self):
+        """Python 3.15 reads JSON nested far deeper than 3.13 did. Written back with indentation, a file 100000 levels
+        deep becomes gigabytes, so the depth is checked first and json.dumps is never tried on it."""
+        deep: list = []
+        for _ in range(100000):
+            deep = [deep]
+        for data in ({"checks": deep}, {"pinned": deep}, {"a": {"b": [[[[deep]]]]}}):
+            with tempfile.TemporaryDirectory() as d:
+                pf = os.path.join(d, project.PROJECT_FILE)
+                with open(pf, "w") as fh:
+                    fh.write("{}")
+                t = time.perf_counter()
+                with mock.patch.object(project.json, "load", lambda fh, data=data: data), \
+                        mock.patch.object(project.json, "dumps", side_effect=AssertionError("tried to write it")), \
+                        self.assertRaises(ValueError):
+                    project.save_pinned(os.path.join(d, "a.png"), ["000000"])
+                self.assertLess(time.perf_counter() - t, 2.0)
+                with open(pf) as fh:
+                    self.assertEqual(fh.read(), "{}")
+        ok = {"pinned": ["ff0000"], "checks": {"hole_rows": [1, 2], "foreign": ["000000"]}}
+        self.assertFalse(project._deeper_than(ok, project.MAX_PROJECT_DEPTH))  # a real file is far from the limit
+
     def test_a_pin_save_on_invalid_json_is_refused_with_a_reason(self):
         with tempfile.TemporaryDirectory() as d:
             pf = os.path.join(d, project.PROJECT_FILE)
