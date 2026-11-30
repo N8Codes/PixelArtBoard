@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """PNG codec: round trip on every real sprite, every filter type, every colour type.
 
 Pillow is used only as an independent reference when it happens to be installed; the app never imports it.

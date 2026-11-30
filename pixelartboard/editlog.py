@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Edit log export and import: plain text a person or an AI assistant can read and write, a JSON patch,
 and a Python dict for build scripts.
 

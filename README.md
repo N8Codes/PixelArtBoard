@@ -250,7 +250,7 @@ PAB_SPRITES=/path/to/sprites python3 -m unittest tests.test_png
 
 PixelArtBoard is free software: you can redistribute it and/or modify it under the terms of the
 [GNU General Public License](LICENSE), version 3 or (at your option) any later version. It comes with ABSOLUTELY NO
-WARRANTY. Copyright (C) 2026 N8. `SPDX-License-Identifier: GPL-3.0-or-later`
+WARRANTY. Copyright (C) 2026 N. W. Heard. `SPDX-License-Identifier: GPL-3.0-or-later`
 
 ## Privacy
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """The zoomed pixel canvas with rulers: draws the visible window as one PhotoImage, grid, selection, marks; turns
 mouse input into tool actions on the App."""
 from __future__ import annotations

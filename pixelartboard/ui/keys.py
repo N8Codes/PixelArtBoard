@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """The keymap: one table drives both the bindings and the Help window, so they cannot drift apart.
 
 "Mod" is Command on macOS and Control on Linux. Each row: (action, sequences, keys as shown, what it does, group).

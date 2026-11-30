@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """The contracts between the window classes and the mixins they are built from.
 
 App is assembled from mixins (files, editing, colours, extras) and PixelCanvas from MouseTools. Each mixin uses

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Sprite checks: the defect classes that otherwise get hand-fixed one frame at a time.
 
 A hit is a hypothesis to look at, not an error. Classes:

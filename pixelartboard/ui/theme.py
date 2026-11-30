@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Dark neutral theme and the two small widgets everything else is built from (flat button, tooltip).
 tk.Label-based buttons because tk.Button ignores colours on macOS."""
 from __future__ import annotations

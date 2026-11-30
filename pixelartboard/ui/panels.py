@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Title bar, the right-hand panel (controls, previews, palette) and the status bar."""
 from __future__ import annotations
 

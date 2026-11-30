@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """The working set: the images previous/next steps through. Opened as a folder, a hand-picked list, or one image
 (which means its folder). Also the short list of recently opened sets shown on the start screen."""
 from __future__ import annotations

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """PNG read/write with zlib + struct only.
 
 Decodes non-interlaced PNGs: greyscale, RGB, palette (with tRNS), grey+alpha and RGBA at bit depth 8 (palette and

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Drive the real window once: every action runs without error. Skipped where there is no Tk or no display."""
 import functools
 import itertools

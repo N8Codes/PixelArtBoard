@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Text inside a string is never a key; header and rule lines are skipped while real edits after a header word are
 listed; the status bar's position label is sized for everything it can show. All run without a display."""
 import ast

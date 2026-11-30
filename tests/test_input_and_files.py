@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Input of the wrong shape is reported, never converted into something else or put in the wrong frame; the
 first-version backup only ever appears whole; a cut-short set says so. Each class is tested with generated input,
 not only one example."""

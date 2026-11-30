@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 # PixelArtBoard launcher: ./pab [image.png]
 # Uses $PYTHON if set, else the first Python 3.10+ it finds whose Tk is 8.6 or newer (Apple's Tk 8.5 draws blank
 # windows on recent macOS), else plain python3, which then explains what to install.

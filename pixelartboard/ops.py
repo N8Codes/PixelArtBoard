@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Edit operations. Each returns a Diff {(x, y): (before, after)} that is already applied, plus log records.
 
 Records are what the text edit log is written from, one per pixel:

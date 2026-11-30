@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """v1.1: copy/paste, drag-move, flip, bucket, line, new image, canvas size, and the speed work (each optimised path
 is checked against a plain reference)."""
 import random

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """An edit never lands under a stroke still open; undo restores the exact bytes; a sign or a header word never
 changes what a line means; a PIXEL_EDITS dict is read as Python reads it (top-level frames only, the last value of
 a pixel, joined strings). Each class is tested with generated input, not only one example."""

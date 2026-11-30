@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Mouse and wheel input on the pixel canvas: tools, selection gestures, drag-move, pan and zoom.
 Mixed into PixelCanvas, which owns the drawing."""
 from __future__ import annotations

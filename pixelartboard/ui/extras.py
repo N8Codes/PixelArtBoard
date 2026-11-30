@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """v2 on the canvas: compare (ghost under / over / side by side) and the check overlay. Mixed into App."""
 from __future__ import annotations
 

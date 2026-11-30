@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Colour actions: current/previous colour, picking, dropping swatches, pinned swatches, background."""
 from __future__ import annotations
 

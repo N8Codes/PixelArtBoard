@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Edits across several PNGs on disk: replace one colour, or apply one edit log to many frames.
 
 Every function plans first (dry run: what would change in which file) and writes only when asked, each file

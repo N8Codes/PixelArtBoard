@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """One open image: pixels, the original, selection, unlimited undo/redo and the edit log. No tkinter here.
 
 Every change is an Entry on the undo stack: a pixel diff, or for a canvas resize the images before and after. The

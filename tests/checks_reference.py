@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """The first, straightforward check scan, kept as the oracle the optimised checks.run must agree with."""
 
 from pixelartboard import checks

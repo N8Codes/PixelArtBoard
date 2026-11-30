@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Pure rendering helpers: composite RGBA over a background into PPM bytes Tk can load in one call, and turn a
 selection into merged outline segments. No tkinter here."""
 from __future__ import annotations

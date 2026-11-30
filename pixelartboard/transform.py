@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Whole-selection edits: copy/paste, drag-move, flip, bucket fill, canvas size.
 
 Like ops, each edit applies itself and returns (diff, records, new selection). Its log records are plain per-pixel

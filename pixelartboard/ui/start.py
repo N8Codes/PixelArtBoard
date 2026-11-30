@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Start screen, shown over the canvas until an image is open: open images, open a folder, or pick a recent set."""
 from __future__ import annotations
 

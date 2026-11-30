@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Copy/cut/paste, flip, new image and canvas size. Mixed into App.
 
 The clipboard is the app's own and lives as long as the window, so a part copied in one frame pastes into the

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """RGBA pixel buffer and colour helpers. Colours are (r, g, b, a) tuples; any a == 0 counts as transparent."""
 from __future__ import annotations
 

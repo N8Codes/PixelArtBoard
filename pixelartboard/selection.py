@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Selection: a set of (x, y) plus the anchor for Shift-click ranges. Shape builders return plain sets."""
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Promises the README makes about the code, held by tests: the shortcut tables are the in-app Help (F1), and the
 app opens no network connection."""
 import ast

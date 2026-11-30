@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Files on disk: safe save with a one-time backup, pinned swatches, app settings. (Navigation: workset.py.)"""
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Opening, stepping through and saving images. Mixed into App.
 
 What previous/next steps through is the working set: a folder, the images you picked, or one image's folder.

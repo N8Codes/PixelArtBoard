@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Copyright (C) 2026 N8
+# Copyright (C) 2026 N. W. Heard
 """Untrusted input is either used or reported, never dropped; names match whole words; config numbers can be any
 JSON number. Each class is tested with generated input, not only one example."""
 import json
