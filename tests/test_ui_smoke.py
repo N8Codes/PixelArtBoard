@@ -610,7 +610,9 @@ class Smoke(unittest.TestCase):
     def test_a_long_file_name_keeps_help_on_screen(self):
         a = self.app
         self.root.deiconify()
-        long = os.path.join(self.dir, "x" * 90 + "_south_east_0001.png")
+        # too long to fit the title in any font at these sizes (fonts differ: Linux's is narrower than macOS's),
+        # and under the 255-byte limit for a file name
+        long = os.path.join(self.dir, "x" * 200 + "_south_east_0001.png")
         shutil.copy(os.path.join(self.dir, "south_1.png"), long)
         for geo in ("760x520", "1280x860"):
             self.root.geometry(geo)
@@ -621,7 +623,7 @@ class Smoke(unittest.TestCase):
             title = tb.file_label.master
             self.assertTrue(tb.help_btn.winfo_ismapped(), geo)
             self.assertLess(title.winfo_rootx() + title.winfo_width(), tb.help_btn.winfo_rootx(), geo)
-            self.assertIn("…", tb.file_label.cget("text"))
+            self.assertIn("…", tb.file_label.cget("text"), geo)
             self.assertTrue(tb.file_label.cget("text").endswith("3/3"), geo)  # the position in the set stays
         self.assertTrue(a.open_path(os.path.join(self.dir, "south_1.png")))
         self.root.update()
@@ -726,7 +728,10 @@ class Smoke(unittest.TestCase):
         self.assertIn("move it", TOOL_TIPS["select"])  # what the old status hints said, now in the tooltips
         self.assertIn("Shift adds", TOOL_TIPS["magic"])
         self.root.update()
-        self.assertGreater(a.status.msg.winfo_width(), 500)  # room for a whole message at an everyday size
+        import tkinter.font as tkfont
+        typical = "Copied 12 px  ·  " + ("⌘" if a.is_mac else "Ctrl+") + "V pastes at the same place, in any frame"
+        font = tkfont.Font(root=self.root, font=a.status.msg.cget("font"))
+        self.assertGreaterEqual(a.status.msg.winfo_width(), font.measure(typical))  # room for a whole message
 
     def test_the_preview_starts_at_4x(self):
         self.app.refresh_preview()
@@ -836,7 +841,7 @@ class Smoke(unittest.TestCase):
 
     def test_a_pin_that_cannot_be_saved_says_why(self):
         with open(os.path.join(self.dir, project.PROJECT_FILE), "w") as fh:
-            fh.write('{"pinned": ' + "[" * 50000 + "]" * 50000 + "}")
+            fh.write('{"pinned": ["ff0000", ')  # cut short: no Python version reads it
         self.app.pin_colour((1, 2, 3, 255))
         self.assertIn("Could not save pinned swatches", self.app.status.msg.cget("text"))
 

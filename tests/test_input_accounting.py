@@ -150,16 +150,53 @@ class ChecksConfigAnyJsonNumber(unittest.TestCase):
 
 
 class ProjectFile(unittest.TestCase):
-    def test_a_pin_save_on_unreadably_nested_json_is_refused_with_a_reason(self):
+    def test_a_pin_save_on_deeply_nested_json_saves_cleanly_or_refuses_with_a_reason(self):
+        """How deep json can read depends on the Python version (3.15 reads far deeper than 3.13). Either way a pin
+        save never crashes: it writes valid JSON that keeps the other keys, or refuses and leaves the file alone."""
+        for where in ("pinned", "checks"):
+            with self.subTest(where=where), tempfile.TemporaryDirectory() as d:
+                pf = os.path.join(d, project.PROJECT_FILE)
+                deep = f'{{"{where}": ' + "[" * 100000 + "]" * 100000 + ', "other": 1}'
+                with open(pf, "w") as fh:
+                    fh.write(deep)
+                try:
+                    project.save_pinned(os.path.join(d, "a.png"), ["000000"])
+                except ValueError:
+                    with open(pf) as fh:
+                        self.assertEqual(fh.read(), deep)  # refused: untouched
+                else:
+                    with open(pf) as fh:
+                        saved = json.load(fh)
+                    self.assertEqual((saved["pinned"], saved["other"]), (["000000"], 1))
+                self.assertEqual(os.listdir(d), [project.PROJECT_FILE])  # no temp file either way
+
+    def test_json_too_deep_to_write_back_is_refused_with_a_reason(self):
+        """A file Python can read but not write back (what Python 3.15 makes possible) is refused, not a crash."""
+        deep: list = []
+        for _ in range(100000):
+            deep = [deep]
         with tempfile.TemporaryDirectory() as d:
             pf = os.path.join(d, project.PROJECT_FILE)
-            deep = '{"pinned": ' + "[" * 100000 + "]" * 100000 + "}"
             with open(pf, "w") as fh:
-                fh.write(deep)
-            with self.assertRaises(ValueError):
+                fh.write('{"checks": []}')
+            with mock.patch.object(project.json, "load", lambda fh: {"checks": deep}), \
+                    self.assertRaises(ValueError) as cm:
                 project.save_pinned(os.path.join(d, "a.png"), ["000000"])
+            self.assertIn("pins were not saved", str(cm.exception))
             with open(pf) as fh:
-                self.assertEqual(fh.read(), deep)  # untouched
+                self.assertEqual(fh.read(), '{"checks": []}')  # untouched
+            self.assertEqual(os.listdir(d), [project.PROJECT_FILE])
+
+    def test_a_pin_save_on_invalid_json_is_refused_with_a_reason(self):
+        with tempfile.TemporaryDirectory() as d:
+            pf = os.path.join(d, project.PROJECT_FILE)
+            for broken in ('{"pinned": [', "{nope}", '{"a": 1,}'):
+                with open(pf, "w") as fh:
+                    fh.write(broken)
+                with self.assertRaises(ValueError):
+                    project.save_pinned(os.path.join(d, "a.png"), ["000000"])
+                with open(pf) as fh:
+                    self.assertEqual(fh.read(), broken)  # untouched
 
     def test_a_pin_save_that_fails_mid_write_keeps_the_old_file(self):
         with tempfile.TemporaryDirectory() as d:

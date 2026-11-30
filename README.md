@@ -281,7 +281,7 @@ its own window state for the app; neither holds your images or paths.
 - A malformed `.pixelartboard.json` value (pins, checks, any JSON number including `Infinity`, a value of the wrong
   type such as `true` for a row) or settings value is ignored and the default used, never an error. At most 256 pins
   are read. A project file that cannot be read at all is ignored and the status bar names it when an image opens;
-  one too broken to update (invalid or absurdly nested JSON) is left alone, and the status bar says the pins were
+  one too broken to update (invalid JSON, or nested too deeply to read or write back) is left alone, and the status bar says the pins were
   not saved.
 - Opening a folder skips dot files, dot folders and build output (`build`, `node_modules`, `__pycache__`,
   `intermediates`, `outputs`). A folder's own PNGs are all opened; a walk below a folder stops at 5000 images and

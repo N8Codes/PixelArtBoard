@@ -155,7 +155,11 @@ def save_pinned(image_path: str, pinned: list[str]) -> str:
         if not isinstance(data, dict):
             raise ValueError(f"{p} does not hold a JSON object; pins were not saved")
     data["pinned"] = pinned
-    text = json.dumps(data, indent=1) + "\n"
+    try:
+        text = json.dumps(data, indent=1) + "\n"
+    except (ValueError, RecursionError) as exc:  # readable but too deep to write back (Python 3.15 reads deeper)
+        raise ValueError(f"{p} holds JSON nested too deeply to write back; fix it by hand, pins were not "
+                         "saved") from exc
     _replace_atomically(p, lambda fh: fh.write(text.encode("utf-8")), ".pixelartboard-", 0o644)
     return p
 
