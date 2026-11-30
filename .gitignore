@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# private planning notes (paths and workflow of one game)
+PLAN.md
+.claude/
+.venv/
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.DS_Store

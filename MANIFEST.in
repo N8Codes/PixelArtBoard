@@ -1,0 +1,5 @@
+# The sdist carries what a user or packager needs to run and test it: the launcher, the docs and the whole test suite
+# (setuptools on its own takes only tests/test_*.py, which cannot import their helpers).
+include pab TESTING.md
+recursive-include tests *.py
+global-exclude __pycache__ *.py[cod]

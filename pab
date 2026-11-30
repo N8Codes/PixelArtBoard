@@ -1,0 +1,28 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 N8
+# PixelArtBoard launcher: ./pab [image.png]
+# Uses $PYTHON if set, else the first Python 3.10+ it finds whose Tk is 8.6 or newer (Apple's Tk 8.5 draws blank
+# windows on recent macOS), else plain python3, which then explains what to install.
+# Follow every symlink (~/.local/bin/pab -> ~/bin/pab -> checkout/pab), so the checkout is found however it is linked.
+self=$0 hops=0
+while link=$(readlink "$self" 2>/dev/null) && [ "$hops" -lt 40 ]; do
+  case $link in /*) self=$link ;; *) self=$(dirname "$self")/$link ;; esac
+  hops=$((hops + 1))
+done
+here=$(cd "$(dirname "$self")" && pwd -P)
+
+py=${PYTHON:-}
+if [ -z "$py" ]; then
+  for c in python3.15 python3.14 python3.13 python3.12 python3.11 python3.10 \
+           /Library/Frameworks/Python.framework/Versions/Current/bin/python3 python3; do
+    command -v "$c" >/dev/null 2>&1 || continue
+    # -I (isolated): the check must not import a tkinter.py or sys-named file from the folder pab is started in
+    if "$c" -I -c 'import sys, tkinter; sys.exit(sys.version_info < (3, 10) or tkinter.TkVersion < 8.6)' >/dev/null 2>&1; then
+      py=$c; break
+    fi
+  done
+fi
+# Not `python -m`: that puts the current folder first on the import path, so a stray tkinter.py or json.py in the
+# folder you start pab from would run. -c puts '' there instead, which the snippet replaces with this checkout.
+exec "${py:-python3}" -c 'import sys; sys.path[0] = sys.argv.pop(1); from pixelartboard.__main__ import main; sys.exit(main())' "$here" "$@"

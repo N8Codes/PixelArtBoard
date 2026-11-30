@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]  # 77: an SPDX `license` string and `license-files` (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixelartboard"
+dynamic = ["version"]
+description = "A light pixel editor for fixing game sprites square by square; edits export as text, JSON or a Python dict."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "N8" }]
+requires-python = ">=3.10"  # 3.10 is end-of-life (2026-10-01) but is the system Python of Ubuntu 22.04 LTS, which
+                            # the README's apt line installs; raise to 3.11 when 22.04 leaves standard support (2027-04)
+dependencies = []  # standard library only; Tk comes with Python (Linux: the python3-tk package)
+classifiers = [
+    "Environment :: X11 Applications :: Tk",
+    "Environment :: MacOS X",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: Editors :: Raster-Based",
+]
+
+[project.scripts]
+pixelartboard = "pixelartboard.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2,<10", "ruff>=0.17.6,<0.18", "mypy>=2.4,<2.5"]  # pinned: a new ruff rule must not break CI
+
+[tool.setuptools]
+packages = ["pixelartboard", "pixelartboard.ui"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pixelartboard.__version__" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP", "SIM", "RUF"]
+ignore = [
+    "E701", "E702",  # one-line action methods in ui/app.py are deliberate: the keymap reads as a table
+    "SIM108",        # ternaries are not always clearer
+    "RUF001", "RUF002", "RUF003",  # the UI and docs use typographic characters (×, ·, ⌘) on purpose
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E702"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["pixelartboard"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
