@@ -31,6 +31,16 @@ PYTHON=python3.13 ./pab                # force an interpreter (pab otherwise pic
 
 Put it on your PATH: `ln -s "$PWD/pab" ~/.local/bin/pab` (Linux) or `/usr/local/bin/pab` (macOS).
 
+## In the browser
+
+A lean port runs in the browser at <https://n8codes.github.io/pixelartboard.html>: nothing to install, and your
+images never leave the browser ([its privacy policy](https://n8codes.github.io/privacy-pixelartboard.html)). It reads
+and writes pixels exactly as this app does (its tests compare it against this code), with the same editing tools,
+shortcuts, swatches and edit-log formats, except that New image is Shift+N there (browsers keep Mod+N). Left out:
+folders and recent sets, save in place and `.bak` files (it downloads instead), compare, the check overlay, replace
+colour, batch changes to frames, the lasso, canvas size and rulers. Pins are kept in the browser instead of
+`.pixelartboard.json`. Its code lives in the site's repository, under the same licence.
+
 ## How it works
 
 - **Select, then act.** Pick squares (click, Shift-click, drag, magic, lasso), then click a swatch, type a hex, press
